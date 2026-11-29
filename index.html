@@ -1425,6 +1425,7 @@
       buildDocMode();
       buildGridModal();
       setupKeyboardNav();
+      setupWheelNav();
       setupSwipeNav();
       setupFullscreenEvents();
     });
@@ -1455,13 +1456,21 @@
 
     function nextSlide() {
       if (currentIndex < SLIDES_DATA.length - 1) {
-        renderSlide(currentIndex + 1);
+        if (isDocMode) {
+          jumpToSlide(currentIndex + 1);
+        } else {
+          renderSlide(currentIndex + 1);
+        }
       }
     }
 
     function prevSlide() {
       if (currentIndex > 0) {
-        renderSlide(currentIndex - 1);
+        if (isDocMode) {
+          jumpToSlide(currentIndex - 1);
+        } else {
+          renderSlide(currentIndex - 1);
+        }
       }
     }
 
@@ -1707,7 +1716,7 @@
     function setupKeyboardNav() {
       window.addEventListener("keydown", (e) => {
         // If typing in search box, ignore navigation keys
-        if (e.target.tagName === "INPUT") return;
+        if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
 
         // Dismiss blackout screen on any key if active
         const blackout = document.getElementById('blackoutScreen');
@@ -1716,30 +1725,55 @@
           return;
         }
 
-        if (e.key === "ArrowRight" || e.key === " " || e.key === "PageDown" || e.key === "Enter" || e.key === "l" || e.key === "L") {
+        const key = e.key || "";
+        const code = e.code || "";
+        const keyCode = e.keyCode || e.which || 0;
+
+        // Comprehensive Next Page trigger list:
+        // PageDown (key or code or keyCode 34), Down Arrow (key or code or keyCode 40),
+        // Right Arrow (keyCode 39), Space (keyCode 32), Enter (keyCode 13), 'N', 'L'
+        const isNext = 
+          key === "PageDown" || code === "PageDown" || keyCode === 34 ||
+          key === "ArrowDown" || code === "ArrowDown" || keyCode === 40 ||
+          key === "ArrowRight" || code === "ArrowRight" || keyCode === 39 ||
+          key === " " || code === "Space" || keyCode === 32 ||
+          key === "Enter" || code === "Enter" || keyCode === 13 ||
+          key === "Next" || key === "n" || key === "N" || key === "l" || key === "L";
+
+        // Comprehensive Prev Page trigger list:
+        // PageUp (key or code or keyCode 33), Up Arrow (key or code or keyCode 38),
+        // Left Arrow (keyCode 37), Backspace (keyCode 8), 'P', 'H'
+        const isPrev = 
+          key === "PageUp" || code === "PageUp" || keyCode === 33 ||
+          key === "ArrowUp" || code === "ArrowUp" || keyCode === 38 ||
+          key === "ArrowLeft" || code === "ArrowLeft" || keyCode === 37 ||
+          key === "Backspace" || code === "Backspace" || keyCode === 8 ||
+          key === "Prior" || key === "p" || key === "P" || key === "h" || key === "H";
+
+        if (isNext) {
           e.preventDefault();
           nextSlide();
-        } else if (e.key === "ArrowLeft" || e.key === "PageUp" || e.key === "Backspace" || e.key === "h" || e.key === "H") {
+        } else if (isPrev) {
           e.preventDefault();
           prevSlide();
-        } else if (e.key === "Home") {
+        } else if (key === "Home" || code === "Home" || keyCode === 36) {
           e.preventDefault();
-          renderSlide(0);
-        } else if (e.key === "End") {
+          jumpToSlide(0);
+        } else if (key === "End" || code === "End" || keyCode === 35) {
           e.preventDefault();
-          renderSlide(SLIDES_DATA.length - 1);
-        } else if (e.key === "f" || e.key === "F") {
+          jumpToSlide(SLIDES_DATA.length - 1);
+        } else if (key === "f" || key === "F" || code === "KeyF") {
           e.preventDefault();
           toggleFullscreen();
-        } else if (e.key === "b" || e.key === "B" || e.key === ".") {
+        } else if (key === "b" || key === "B" || key === "." || code === "KeyB" || code === "Period") {
           e.preventDefault();
           toggleBlackout();
-        } else if (e.key === "o" || e.key === "O") {
+        } else if (key === "o" || key === "O" || code === "KeyO") {
           e.preventDefault();
           const modal = document.getElementById("gridModal");
           if (modal.style.display === "block") closeGridModal();
           else openGridModal();
-        } else if (e.key === "Escape") {
+        } else if (key === "Escape" || code === "Escape" || keyCode === 27) {
           const modal = document.getElementById("gridModal");
           const drawer = document.getElementById("slideDrawer");
           if (modal && modal.style.display === "block") {
@@ -1750,7 +1784,28 @@
             exitFullscreenMode();
           }
         }
-      });
+      }, { capture: true });
+    }
+
+    function setupWheelNav() {
+      let wheelTimeout = false;
+      window.addEventListener("wheel", (e) => {
+        if (isDocMode) return;
+        const modal = document.getElementById("gridModal");
+        const drawer = document.getElementById("slideDrawer");
+        if ((modal && modal.style.display === "block") || (drawer && drawer.classList.contains("open"))) return;
+        
+        if (wheelTimeout) return;
+        if (Math.abs(e.deltaY) > 25) {
+          wheelTimeout = true;
+          if (e.deltaY > 0) {
+            nextSlide();
+          } else {
+            prevSlide();
+          }
+          setTimeout(() => { wheelTimeout = false; }, 280);
+        }
+      }, { passive: true });
     }
 
     function setupSwipeNav() {
