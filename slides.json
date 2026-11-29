@@ -1,0 +1,552 @@
+[
+  {
+    "num": 1,
+    "title": "From Code to AI Cluster :",
+    "section": "Intro",
+    "section_ko": "소개 & 목차",
+    "texts": [
+      "From Code to AI Cluster :",
+      "SoC 엔지니어가 바라보는 System의 이해",
+      "삼성전자 / 메모리사업부 / CTRL개발팀",
+      "Distinguished Engineer / 정우성"
+    ],
+    "image": "slides/slide_01.webp"
+  },
+  {
+    "num": 2,
+    "title": "Let me introduce myself",
+    "section": "Intro",
+    "section_ko": "소개 & 목차",
+    "texts": [
+      "Let me introduce myself",
+      "HDD Controller Designer",
+      "SoC HW IP Designer ( SATA )",
+      "SSD Controller Development TL",
+      "SoC HW IP Verification Engineer",
+      "SoC Chip Designer",
+      "SSD Controller Design Verification PL",
+      "SSD System Architect",
+      "Process architect – Comprehensive Veri. Process",
+      "AI transformation manager",
+      "https://www.linkedin.com/in/wooseong-cheong-ba5476167"
+    ],
+    "image": "slides/slide_02.webp"
+  },
+  {
+    "num": 3,
+    "title": "\"With AI smarter than me,",
+    "section": "Intro",
+    "section_ko": "소개 & 목차",
+    "texts": [
+      "\"With AI smarter than me,",
+      "what should I do for a living?\""
+    ],
+    "image": "slides/slide_03.webp"
+  },
+  {
+    "num": 4,
+    "title": "Index",
+    "section": "Intro",
+    "section_ko": "소개 & 목차",
+    "texts": [
+      "Index"
+    ],
+    "image": "slides/slide_04.webp"
+  },
+  {
+    "num": 5,
+    "title": "Part 1 From Code to Chip",
+    "section": "Part 1",
+    "section_ko": "Part 1. Code to Chip (반도체 설계 및 제조)",
+    "texts": [
+      "Part 1 From Code to Chip"
+    ],
+    "image": "slides/slide_05.webp"
+  },
+  {
+    "num": 6,
+    "title": "From Code to Chip",
+    "section": "Part 1",
+    "section_ko": "Part 1. Code to Chip (반도체 설계 및 제조)",
+    "texts": [
+      "From Code to Chip",
+      "시스템 요구 사항 분석",
+      "시스템 설계",
+      "IP 구조 설계"
+    ],
+    "image": "slides/slide_06.webp"
+  },
+  {
+    "num": 7,
+    "title": "Fundamental Switch",
+    "section": "Part 1",
+    "section_ko": "Part 1. Code to Chip (반도체 설계 및 제조)",
+    "texts": [
+      "Fundamental Switch"
+    ],
+    "image": "slides/slide_07.webp"
+  },
+  {
+    "num": 8,
+    "title": "RTL & Verification",
+    "section": "Part 1",
+    "section_ko": "Part 1. Code to Chip (반도체 설계 및 제조)",
+    "texts": [
+      "RTL & Verification"
+    ],
+    "image": "slides/slide_08.webp"
+  },
+  {
+    "num": 9,
+    "title": "Synthesis & P&R",
+    "section": "Part 1",
+    "section_ko": "Part 1. Code to Chip (반도체 설계 및 제조)",
+    "texts": [
+      "Synthesis & P&R"
+    ],
+    "image": "slides/slide_09.webp"
+  },
+  {
+    "num": 10,
+    "title": "Tape-out to Silicon / Mask and Packaging",
+    "section": "Part 1",
+    "section_ko": "Part 1. Code to Chip (반도체 설계 및 제조)",
+    "texts": [
+      "Tape-out to Silicon / Mask and Packaging"
+    ],
+    "image": "slides/slide_10.webp"
+  },
+  {
+    "num": 11,
+    "title": "From Physics to Logic",
+    "section": "Part 1",
+    "section_ko": "Part 1. Code to Chip (반도체 설계 및 제조)",
+    "texts": [
+      "From Physics to Logic"
+    ],
+    "image": "slides/slide_11.webp"
+  },
+  {
+    "num": 12,
+    "title": "Slide 12",
+    "section": "Part 1",
+    "section_ko": "Part 1. Code to Chip (반도체 설계 및 제조)",
+    "texts": [],
+    "image": "slides/slide_12.webp"
+  },
+  {
+    "num": 13,
+    "title": "Preserving State / Clock",
+    "section": "Part 1",
+    "section_ko": "Part 1. Code to Chip (반도체 설계 및 제조)",
+    "texts": [
+      "Preserving State / Clock",
+      "FlipFlop",
+      "Flipflop / Combinational Logic"
+    ],
+    "image": "slides/slide_13.webp"
+  },
+  {
+    "num": 14,
+    "title": "RTL – Register Transfer Level",
+    "section": "Part 1",
+    "section_ko": "Part 1. Code to Chip (반도체 설계 및 제조)",
+    "texts": [
+      "RTL – Register Transfer Level"
+    ],
+    "image": "slides/slide_14.webp"
+  },
+  {
+    "num": 15,
+    "title": "Simulation and Verification",
+    "section": "Part 1",
+    "section_ko": "Part 1. Code to Chip (반도체 설계 및 제조)",
+    "texts": [
+      "Simulation and Verification"
+    ],
+    "image": "slides/slide_15.webp"
+  },
+  {
+    "num": 16,
+    "title": "From Code to Gates",
+    "section": "Part 1",
+    "section_ko": "Part 1. Code to Chip (반도체 설계 및 제조)",
+    "texts": [
+      "From Code to Gates"
+    ],
+    "image": "slides/slide_16.webp"
+  },
+  {
+    "num": 17,
+    "title": "Timing Closure",
+    "section": "Part 1",
+    "section_ko": "Part 1. Code to Chip (반도체 설계 및 제조)",
+    "texts": [
+      "Timing Closure"
+    ],
+    "image": "slides/slide_17.webp"
+  },
+  {
+    "num": 18,
+    "title": "Floor Planning",
+    "section": "Part 1",
+    "section_ko": "Part 1. Code to Chip (반도체 설계 및 제조)",
+    "texts": [
+      "Floor Planning"
+    ],
+    "image": "slides/slide_18.webp"
+  },
+  {
+    "num": 19,
+    "title": "Place and Routing",
+    "section": "Part 1",
+    "section_ko": "Part 1. Code to Chip (반도체 설계 및 제조)",
+    "texts": [
+      "Place and Routing"
+    ],
+    "image": "slides/slide_19.webp"
+  },
+  {
+    "num": 20,
+    "title": "Silicon Sign-off / Mask Tape-out",
+    "section": "Part 1",
+    "section_ko": "Part 1. Code to Chip (반도체 설계 및 제조)",
+    "texts": [
+      "Silicon Sign-off / Mask Tape-out"
+    ],
+    "image": "slides/slide_20.webp"
+  },
+  {
+    "num": 21,
+    "title": "Wafer Fab Process / 2.5D,3D Packaging",
+    "section": "Part 1",
+    "section_ko": "Part 1. Code to Chip (반도체 설계 및 제조)",
+    "texts": [
+      "Wafer Fab Process / 2.5D,3D Packaging"
+    ],
+    "image": "slides/slide_21.webp"
+  },
+  {
+    "num": 22,
+    "title": "Part 1 Summary",
+    "section": "Part 1",
+    "section_ko": "Part 1. Code to Chip (반도체 설계 및 제조)",
+    "texts": [
+      "Part 1 Summary"
+    ],
+    "image": "slides/slide_22.webp"
+  },
+  {
+    "num": 23,
+    "title": "Part 2 SSD Controller",
+    "section": "Part 2",
+    "section_ko": "Part 2. SSD Controller (스토리지 아키텍처)",
+    "texts": [
+      "Part 2 SSD Controller"
+    ],
+    "image": "slides/slide_23.webp"
+  },
+  {
+    "num": 24,
+    "title": "Role of SSD Controller",
+    "section": "Part 2",
+    "section_ko": "Part 2. SSD Controller (스토리지 아키텍처)",
+    "texts": [
+      "Role of SSD Controller"
+    ],
+    "image": "slides/slide_24.webp"
+  },
+  {
+    "num": 25,
+    "title": "Physics of Flash",
+    "section": "Part 2",
+    "section_ko": "Part 2. SSD Controller (스토리지 아키텍처)",
+    "texts": [
+      "Physics of Flash"
+    ],
+    "image": "slides/slide_25.webp"
+  },
+  {
+    "num": 26,
+    "title": "Architecture of SSD Controller",
+    "section": "Part 2",
+    "section_ko": "Part 2. SSD Controller (스토리지 아키텍처)",
+    "texts": [
+      "Architecture of SSD Controller"
+    ],
+    "image": "slides/slide_26.webp"
+  },
+  {
+    "num": 27,
+    "title": "Host Interface ( PCIe / NVMe )",
+    "section": "Part 2",
+    "section_ko": "Part 2. SSD Controller (스토리지 아키텍처)",
+    "texts": [
+      "Host Interface ( PCIe / NVMe )"
+    ],
+    "image": "slides/slide_27.webp"
+  },
+  {
+    "num": 28,
+    "title": "FTL-Flash Translation Layer (LBA to PBA)",
+    "section": "Part 2",
+    "section_ko": "Part 2. SSD Controller (스토리지 아키텍처)",
+    "texts": [
+      "FTL-Flash Translation Layer (LBA to PBA)"
+    ],
+    "image": "slides/slide_28.webp"
+  },
+  {
+    "num": 29,
+    "title": "Maximizing Lifespan / Wear Leveling",
+    "section": "Part 2",
+    "section_ko": "Part 2. SSD Controller (스토리지 아키텍처)",
+    "texts": [
+      "Maximizing Lifespan / Wear Leveling"
+    ],
+    "image": "slides/slide_29.webp"
+  },
+  {
+    "num": 30,
+    "title": "Garbage Collection",
+    "section": "Part 2",
+    "section_ko": "Part 2. SSD Controller (스토리지 아키텍처)",
+    "texts": [
+      "Garbage Collection"
+    ],
+    "image": "slides/slide_30.webp"
+  },
+  {
+    "num": 31,
+    "title": "Data Integrity ( ECC/LDPC )",
+    "section": "Part 2",
+    "section_ko": "Part 2. SSD Controller (스토리지 아키텍처)",
+    "texts": [
+      "Data Integrity ( ECC/LDPC )"
+    ],
+    "image": "slides/slide_31.webp"
+  },
+  {
+    "num": 32,
+    "title": "High Performance for Multi Channel/Way",
+    "section": "Part 2",
+    "section_ko": "Part 2. SSD Controller (스토리지 아키텍처)",
+    "texts": [
+      "High Performance for Multi Channel/Way"
+    ],
+    "image": "slides/slide_32.webp"
+  },
+  {
+    "num": 33,
+    "title": "Software Management for Workload",
+    "section": "Part 2",
+    "section_ko": "Part 2. SSD Controller (스토리지 아키텍처)",
+    "texts": [
+      "Software Management for Workload"
+    ],
+    "image": "slides/slide_33.webp"
+  },
+  {
+    "num": 34,
+    "title": "High-Reliability Storage",
+    "section": "Part 2",
+    "section_ko": "Part 2. SSD Controller (스토리지 아키텍처)",
+    "texts": [
+      "High-Reliability Storage"
+    ],
+    "image": "slides/slide_34.webp"
+  },
+  {
+    "num": 35,
+    "title": "Part 3 AI Supercomputer",
+    "section": "Part 3",
+    "section_ko": "Part 3. AI Supercomputer (AI 클러스터 & Vera Rubin)",
+    "texts": [
+      "Part 3 AI Supercomputer"
+    ],
+    "image": "slides/slide_35.webp"
+  },
+  {
+    "num": 36,
+    "title": "Paradigm Shift",
+    "section": "Part 3",
+    "section_ko": "Part 3. AI Supercomputer (AI 클러스터 & Vera Rubin)",
+    "texts": [
+      "Paradigm Shift"
+    ],
+    "image": "slides/slide_36.webp"
+  },
+  {
+    "num": 37,
+    "title": "Difference of Agentic AI",
+    "section": "Part 3",
+    "section_ko": "Part 3. AI Supercomputer (AI 클러스터 & Vera Rubin)",
+    "texts": [
+      "Difference of Agentic AI"
+    ],
+    "image": "slides/slide_37.webp"
+  },
+  {
+    "num": 38,
+    "title": "Vera Rubin Architecture",
+    "section": "Part 3",
+    "section_ko": "Part 3. AI Supercomputer (AI 클러스터 & Vera Rubin)",
+    "texts": [
+      "Vera Rubin Architecture"
+    ],
+    "image": "slides/slide_38.webp"
+  },
+  {
+    "num": 39,
+    "title": "HBM4 / NVLink Fabric",
+    "section": "Part 3",
+    "section_ko": "Part 3. AI Supercomputer (AI 클러스터 & Vera Rubin)",
+    "texts": [
+      "HBM4 / NVLink Fabric"
+    ],
+    "image": "slides/slide_39.webp"
+  },
+  {
+    "num": 40,
+    "title": "Main Component of Vera Rubin System",
+    "section": "Part 3",
+    "section_ko": "Part 3. AI Supercomputer (AI 클러스터 & Vera Rubin)",
+    "texts": [
+      "Main Component of Vera Rubin System"
+    ],
+    "image": "slides/slide_40.webp"
+  },
+  {
+    "num": 41,
+    "title": "GPU and HBM",
+    "section": "Part 3",
+    "section_ko": "Part 3. AI Supercomputer (AI 클러스터 & Vera Rubin)",
+    "texts": [
+      "GPU and HBM"
+    ],
+    "image": "slides/slide_41.webp"
+  },
+  {
+    "num": 42,
+    "title": "I/O Bottleneck & PCIe 5.0 SSD",
+    "section": "Part 3",
+    "section_ko": "Part 3. AI Supercomputer (AI 클러스터 & Vera Rubin)",
+    "texts": [
+      "I/O Bottleneck & PCIe 5.0 SSD"
+    ],
+    "image": "slides/slide_42.webp"
+  },
+  {
+    "num": 43,
+    "title": "PCIe 5.0 SSD",
+    "section": "Part 3",
+    "section_ko": "Part 3. AI Supercomputer (AI 클러스터 & Vera Rubin)",
+    "texts": [
+      "PCIe 5.0 SSD"
+    ],
+    "image": "slides/slide_43.webp"
+  },
+  {
+    "num": 44,
+    "title": "Memory Hierarchy in AI Rack",
+    "section": "Part 3",
+    "section_ko": "Part 3. AI Supercomputer (AI 클러스터 & Vera Rubin)",
+    "texts": [
+      "Memory Hierarchy in AI Rack"
+    ],
+    "image": "slides/slide_44.webp"
+  },
+  {
+    "num": 45,
+    "title": "Real-world Deployment",
+    "section": "Part 3",
+    "section_ko": "Part 3. AI Supercomputer (AI 클러스터 & Vera Rubin)",
+    "texts": [
+      "Real-world Deployment"
+    ],
+    "image": "slides/slide_45.webp"
+  },
+  {
+    "num": 46,
+    "title": "A Systems Perspective",
+    "section": "Part 3",
+    "section_ko": "Part 3. AI Supercomputer (AI 클러스터 & Vera Rubin)",
+    "texts": [
+      "A Systems Perspective"
+    ],
+    "image": "slides/slide_46.webp"
+  },
+  {
+    "num": 47,
+    "title": "트렌드",
+    "section": "Part 4",
+    "section_ko": "Part 4. 트렌드 & 엔지니어 인사이트",
+    "texts": [
+      "트렌드"
+    ],
+    "image": "slides/slide_47.webp"
+  },
+  {
+    "num": 48,
+    "title": "트렌드",
+    "section": "Part 4",
+    "section_ko": "Part 4. 트렌드 & 엔지니어 인사이트",
+    "texts": [
+      "트렌드",
+      "챗봇",
+      "프롬프트 엔지니어링",
+      "자동화 가속기",
+      "컨텍스트 엔지니어링",
+      "에이전트",
+      "하네스 엔지니어링"
+    ],
+    "image": "slides/slide_48.webp"
+  },
+  {
+    "num": 49,
+    "title": "트렌드",
+    "section": "Part 4",
+    "section_ko": "Part 4. 트렌드 & 엔지니어 인사이트",
+    "texts": [
+      "트렌드"
+    ],
+    "image": "slides/slide_49.webp"
+  },
+  {
+    "num": 50,
+    "title": "\"나보다 똑똑한 AI,\u000b 난 뭘 먹고 살지?\"",
+    "section": "Part 4",
+    "section_ko": "Part 4. 트렌드 & 엔지니어 인사이트",
+    "texts": [
+      "\"나보다 똑똑한 AI,\u000b 난 뭘 먹고 살지?\""
+    ],
+    "image": "slides/slide_50.webp"
+  },
+  {
+    "num": 51,
+    "title": "클났습니다.  AI가 사람을 모조리 대신 한데요.",
+    "section": "Part 4",
+    "section_ko": "Part 4. 트렌드 & 엔지니어 인사이트",
+    "texts": [
+      "클났습니다.  AI가 사람을 모조리 대신 한데요.",
+      "아니요. AI를 잘 쓰는 다른 사람이 대신 할 겁니다."
+    ],
+    "image": "slides/slide_51.webp"
+  },
+  {
+    "num": 52,
+    "title": "Truth",
+    "section": "Part 4",
+    "section_ko": "Part 4. 트렌드 & 엔지니어 인사이트",
+    "texts": [
+      "Truth",
+      "탁월함 vs 특별함",
+      "데이터 vs 드라마",
+      "스펙 vs 스토리",
+      "Identity",
+      "Meta",
+      "Grit"
+    ],
+    "image": "slides/slide_52.webp"
+  }
+]
