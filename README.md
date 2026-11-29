@@ -3,7 +3,7 @@
 > **삼성전자 메모리사업부 CTRL개발팀 정우성 Distinguished Engineer**  
 > 반도체 소자(Transistor)부터 로직 설계(RTL/EDA), SSD 컨트롤러 아키텍처, 그리고 초거대 AI 슈퍼컴퓨터(NVIDIA Vera Rubin & AI Rack)와 에이전틱 AI 트렌드까지 아우르는 시스템 아키텍처 종합 프레젠테이션입니다.
 
-[![GitHub Pages](https://img.shields.io/badge/Live_Demo-GitHub_Pages-2563eb?style=for-the-badge&logo=github)](https://pishon987.github.io/from-code-to-system/)
+[![GitHub Pages](https://img.shields.io/badge/Live_Demo-GitHub_Pages-2563eb?style=for-the-badge&logo=github)](https://pishon987.github.io/code2system/)
 [![PDF Download](https://img.shields.io/badge/Download-PDF_(5MB)-ef4444?style=for-the-badge&logo=adobeacrobatreader)](From_Code_to_System.pdf)
 [![Total Slides](https://img.shields.io/badge/Slides-52_Pages-10b981?style=for-the-badge)](#목차--주요-내용)
 
@@ -105,7 +105,7 @@
 1. **GitHub 로그인 및 리포지토리 생성**:
    - [GitHub.com](https://github.com/)에 로그인합니다.
    - 우측 상단의 `+` 버튼 클릭 → **`New repository`** 선택
-   - **Repository name** 입력: 예) `from-code-to-system`
+   - **Repository name** 입력: 예) `code2system`
    - **Public**으로 설정
    - `Add a README file` 체크박스는 **해제**한 채로 하단의 **`Create repository`** 클릭
 
@@ -124,7 +124,7 @@
    - 좌측 사이드바에서 **`Pages`** 메뉴 선택
    - **Build and deployment > Source**: `Deploy from a branch` 선택
    - **Branch**: `main` 선택 / 폴더: `/ (root)` 선택 후 **`Save`** 클릭
-   - 1~2분 뒤 페이지를 새로고침하면 상단에 **`Your site is live at https://<username>.github.io/<repository-name>/`** 주소가 나타납니다!
+   - 1~2분 뒤 페이지를 새로고침하면 상단에 **`Your site is live at https://<username>.github.io/code2system/`** 주소가 나타납니다!
 
 ---
 
@@ -143,7 +143,7 @@ git commit -m "feat: Publish From Code to AI Cluster interactive web presentatio
 
 # 3. 원격 저장소 연결 및 푸시
 git branch -M main
-git remote add origin https://github.com/<본인아이디>/from-code-to-system.git
+git remote add origin https://github.com/<본인아이디>/code2system.git
 git push -u origin main
 ```
 이후 방법 1의 **3단계(Pages 설정)**와 동일하게 GitHub Pages를 켜주시면 됩니다.
