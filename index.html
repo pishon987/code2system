@@ -998,11 +998,8 @@
         </div>
         
         <div style="display: flex; gap: 8px;">
-          <a href="https://docs.google.com/spreadsheets/d/1r0fQLcRfEnMBrjPEt744V7LXUA6_fJKaBrDzfFvXkvg/edit" target="_blank" class="btn" style="background: rgba(16,185,129,0.15); border-color: #10b981; color: #34d399;" title="구글 스프레드시트 열기">
-            <span>📊</span> <span>Google Sheets 열기</span>
-          </a>
-          <button class="btn" onclick="exportQuestionsCsv()" title="질문 목록 CSV 다운로드">
-            <span>📥</span> <span>CSV 다운로드</span>
+          <button class="btn" onclick="openSheetAdmin()" style="background: rgba(16,185,129,0.15); border-color: #10b981; color: #34d399;" title="관리자 전용 (비밀번호 필요)">
+            <span>🔒</span> <span>Google Sheets 열기 (관리자)</span>
           </button>
           <button class="btn" onclick="closeQnaModal()">닫기 (ESC)</button>
         </div>
@@ -2010,27 +2007,22 @@
       }
     }
 
-    function exportQuestionsCsv() {
-      if (liveQuestions.length === 0) {
-        alert("내보낼 질문이 없습니다.");
+    /* === ADMIN-ONLY GOOGLE SHEET ACCESS === */
+    const SHEET_ENC = "WUVMSUILFxZVXltKH1ZXVlZdXRdSXlUWQkFKXFBVS1FUVExKHlUXCEMBXmh9UmpfdF91e0NbaHxFBgwNZwZ0YWRwDmZXe3NYc0N8Q1d3TmFaR18WVFVRTQ==";
+    function openSheetAdmin() {
+      var pin = window.prompt("관리자 비밀번호를 입력하세요.");
+      if (pin === null) return;
+      pin = String(pin).trim();
+      if (!pin) return;
+      var raw = atob(SHEET_ENC), url = "";
+      for (var i = 0; i < raw.length; i++) {
+        url += String.fromCharCode(raw.charCodeAt(i) ^ pin.charCodeAt(i % pin.length));
+      }
+      if (url.indexOf("https://docs.google.com/spreadsheets/") !== 0) {
+        alert("비밀번호가 올바르지 않습니다.");
         return;
       }
-      var rows = [["등록시각", "작성자", "질문내용", "공감수", "답변상태"].join(",")];
-      liveQuestions.forEach(function(q) {
-        var timeStr = new Date(q.timestamp).toLocaleString("ko-KR");
-        var author = (q.author || "").replace(/"/g, '""');
-        var text = (q.text || "").replace(/"/g, '""');
-        var likes = q.likes || 0;
-        var status = q.answered ? "답변완료" : "대기";
-        rows.push('"' + timeStr + '","' + author + '","' + text + '",' + likes + ',"' + status + '"');
-      });
-      var csvContent = rows.join(String.fromCharCode(10));
-      var blob = new Blob([new Uint8Array([0xEF, 0xBB, 0xBF]), csvContent], { type: "text/csv;charset=utf-8;" });
-      var url = URL.createObjectURL(blob);
-      var a = document.createElement("a");
-      a.href = url;
-      a.download = "code2system_질문목록_" + new Date().toISOString().slice(0, 10) + ".csv";
-      a.click();
+      window.open(url, "_blank", "noopener");
     }
 
     function connectMqtt() {
@@ -2258,7 +2250,7 @@
     window.toggleDrawer = toggleDrawer;
     window.toggleDocMode = toggleDocMode;
     window.toggleBlackout = toggleBlackout;
-    window.exportQuestionsCsv = exportQuestionsCsv;
+    window.openSheetAdmin = openSheetAdmin;
     window.toggleAnswered = toggleAnswered;
   </script>
 </body>
