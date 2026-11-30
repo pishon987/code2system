@@ -39,12 +39,18 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    body {
-      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    html, body {
+      width: 100%;
+      height: 100%;
       background-color: var(--bg-dark);
       color: var(--text-main);
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
       overflow-x: hidden;
       min-height: 100vh;
+      min-height: 100dvh;
       display: flex;
       flex-direction: column;
     }
@@ -54,14 +60,15 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(10, 13, 20, 0.9);
+      background: rgba(10, 13, 20, 0.92);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border-color);
       padding: 8px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
+      flex-shrink: 0;
     }
 
     .nav-title-group {
@@ -103,13 +110,14 @@
       display: flex;
       align-items: center;
       gap: 6px;
+      flex-shrink: 0;
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 6px 10px;
+      padding: 6px 11px;
       font-size: 12.5px;
       font-weight: 600;
       border-radius: var(--radius-sm);
@@ -169,6 +177,7 @@
       overflow-x: auto;
       white-space: nowrap;
       scrollbar-width: none;
+      flex-shrink: 0;
     }
     .section-nav::-webkit-scrollbar { display: none; }
 
@@ -206,12 +215,12 @@
       padding: 4px 10px 4px 26px;
       font-size: 11.5px;
       color: #fff;
-      width: 150px;
+      width: 140px;
       transition: var(--transition);
       outline: none;
     }
     .search-input:focus {
-      width: 200px;
+      width: 180px;
       border-color: var(--accent-blue);
     }
     .search-icon {
@@ -229,6 +238,7 @@
       flex-direction: column;
       position: relative;
       overflow: hidden;
+      width: 100%;
     }
 
     /* Slide Presentation Mode */
@@ -237,8 +247,9 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 16px 20px 70px 20px;
+      padding: 14px 18px 75px 18px;
       position: relative;
+      touch-action: pan-y;
     }
 
     .slide-card-wrapper {
@@ -269,12 +280,12 @@
       position: absolute;
       top: 0;
       bottom: 0;
-      width: 25%;
-      z-index: 5;
+      width: 35%;
+      z-index: 10;
       cursor: pointer;
     }
     .click-zone.prev { left: 0; }
-    .click-zone.next { right: 0; }
+    .click-zone.next { right: 0; width: 65%; }
 
     .nav-arrow {
       position: absolute;
@@ -293,7 +304,7 @@
       cursor: pointer;
       font-size: 20px;
       transition: var(--transition);
-      z-index: 10;
+      z-index: 15;
       opacity: 0.65;
     }
     .nav-arrow:hover {
@@ -310,14 +321,14 @@
       bottom: 18px;
       left: 50%;
       transform: translateX(-50%);
-      background: rgba(18, 24, 36, 0.92);
+      background: rgba(18, 24, 36, 0.94);
       backdrop-filter: blur(16px);
       border: 1px solid var(--border-color);
       border-radius: 9999px;
-      padding: 5px 16px;
+      padding: 6px 18px;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       z-index: 90;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
       transition: opacity 0.3s ease, transform 0.3s ease;
@@ -338,13 +349,13 @@
       border: none;
       color: var(--text-muted);
       cursor: pointer;
-      width: 32px;
-      height: 32px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 14px;
+      font-size: 15px;
       transition: var(--transition);
     }
     .ctrl-btn:hover {
@@ -370,7 +381,7 @@
       transition: width 0.25s ease;
     }
 
-    /* Fullscreen HUD Overlays (Fixed & Optimized for Mobile) */
+    /* Fullscreen Floating Top HUD */
     .fs-floating-top {
       display: none;
       position: fixed;
@@ -382,11 +393,9 @@
       justify-content: space-between;
       gap: 8px;
       pointer-events: none;
-      transition: opacity 0.35s ease, transform 0.35s ease;
+      transition: opacity 0.35s ease;
     }
-    .fs-floating-top * {
-      pointer-events: auto;
-    }
+    .fs-floating-top * { pointer-events: auto; }
 
     .fs-title-badge {
       background: rgba(18, 24, 36, 0.88);
@@ -394,7 +403,7 @@
       border: 1px solid rgba(255, 255, 255, 0.18);
       padding: 5px 12px;
       border-radius: 9999px;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 600;
       color: #fff;
       display: flex;
@@ -431,14 +440,8 @@
       box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
       white-space: nowrap;
     }
-    .fs-exit-btn:hover {
-      background: rgba(59, 130, 246, 0.85);
-      border-color: #3b82f6;
-    }
-    .fs-exit-btn.danger:hover {
-      background: rgba(239, 68, 68, 0.85);
-      border-color: #ef4444;
-    }
+    .fs-exit-btn:hover { background: rgba(59, 130, 246, 0.85); border-color: #3b82f6; }
+    .fs-exit-btn.danger:hover { background: rgba(239, 68, 68, 0.85); border-color: #ef4444; }
 
     /* Blackout Overlay */
     .blackout-screen {
@@ -451,52 +454,85 @@
     }
     .blackout-screen.active { display: block; }
 
-    /* Fullscreen Active */
-    body.is-fullscreen {
+    /* =========================================================
+       UNIVERSAL FULLSCREEN & PSEUDO-FULLSCREEN ENGINE
+       Works on Desktop, Android, and iOS Safari
+       ========================================================= */
+    body.is-fullscreen,
+    body.pseudo-fullscreen {
+      position: fixed !important;
+      inset: 0 !important;
+      width: 100vw !important;
+      height: 100vh !important;
+      height: 100dvh !important;
+      z-index: 99999 !important;
       background: #000 !important;
       overflow: hidden !important;
     }
     body.is-fullscreen header.top-nav,
     body.is-fullscreen nav.section-nav,
-    body.is-fullscreen .doc-mode-container {
+    body.is-fullscreen .doc-mode-container,
+    body.pseudo-fullscreen header.top-nav,
+    body.pseudo-fullscreen nav.section-nav,
+    body.pseudo-fullscreen .doc-mode-container {
       display: none !important;
     }
-    body.is-fullscreen .fs-floating-top {
+    body.is-fullscreen .fs-floating-top,
+    body.pseudo-fullscreen .fs-floating-top {
       display: flex !important;
     }
-    body.is-fullscreen main.main-viewport {
+    body.is-fullscreen main.main-viewport,
+    body.pseudo-fullscreen main.main-viewport {
       width: 100vw !important;
       height: 100vh !important;
+      height: 100dvh !important;
       background: #000 !important;
-    }
-    body.is-fullscreen .slide-mode-container {
+      margin: 0 !important;
       padding: 0 !important;
-      width: 100vw !important;
-      height: 100vh !important;
-      background: #000 !important;
     }
-    body.is-fullscreen .slide-card-wrapper {
+    body.is-fullscreen .slide-mode-container,
+    body.pseudo-fullscreen .slide-mode-container {
+      padding: 0 !important;
+      margin: 0 !important;
       width: 100vw !important;
       height: 100vh !important;
+      height: 100dvh !important;
+      background: #000 !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+    }
+    body.is-fullscreen .slide-card-wrapper,
+    body.pseudo-fullscreen .slide-card-wrapper {
+      width: 100vw !important;
+      height: 100vh !important;
+      height: 100dvh !important;
       max-width: 100vw !important;
       max-height: 100vh !important;
+      max-height: 100dvh !important;
       aspect-ratio: auto !important;
       border-radius: 0 !important;
-      box-shadow: none !important;
       border: none !important;
+      box-shadow: none !important;
       background: #000 !important;
     }
-    body.is-fullscreen .slide-img {
+    body.is-fullscreen .slide-img,
+    body.pseudo-fullscreen .slide-img {
       width: 100% !important;
       height: 100% !important;
       object-fit: contain !important;
+      background: #000 !important;
     }
 
     /* Auto-Hide in Fullscreen */
-    body.is-fullscreen.fs-idle { cursor: none !important; }
+    body.is-fullscreen.fs-idle,
+    body.pseudo-fullscreen.fs-idle { cursor: none !important; }
     body.is-fullscreen.fs-idle .fs-floating-top,
     body.is-fullscreen.fs-idle .bottom-controller,
-    body.is-fullscreen.fs-idle .nav-arrow {
+    body.is-fullscreen.fs-idle .nav-arrow,
+    body.pseudo-fullscreen.fs-idle .fs-floating-top,
+    body.pseudo-fullscreen.fs-idle .bottom-controller,
+    body.pseudo-fullscreen.fs-idle .nav-arrow {
       opacity: 0 !important;
       pointer-events: none !important;
       transition: opacity 0.4s ease-out;
@@ -549,7 +585,7 @@
     .doc-slide-content li { font-size: 13px; color: var(--text-muted); line-height: 1.5; display: flex; gap: 6px; }
     .doc-slide-content li::before { content: "•"; color: var(--accent-blue); font-weight: bold; }
 
-    /* Modal & Drawer Backdrop */
+    /* Modal Backdrop */
     .drawer-backdrop {
       display: none;
       position: fixed;
@@ -649,7 +685,7 @@
     }
     .grid-section { font-size: 10.5px; color: var(--text-dim); margin-top: 2px; }
 
-    /* Interactive Live Q&A Overlay Modal (Q key or Button) */
+    /* Interactive Live Q&A Modal */
     .qna-modal {
       display: none;
       position: fixed;
@@ -699,11 +735,7 @@
       padding: 10px;
       border-radius: 12px;
     }
-    .qna-feed {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
+    .qna-feed { display: flex; flex-direction: column; gap: 12px; }
     .qna-card-item {
       background: var(--bg-card);
       border: 1px solid var(--border-color);
@@ -715,21 +747,15 @@
       transition: var(--transition);
       cursor: pointer;
     }
-    .qna-card-item:hover {
-      border-color: var(--accent-cyan);
-      transform: translateX(4px);
-    }
-    .qna-card-item.answered {
-      opacity: 0.5;
-      text-decoration: line-through;
-    }
+    .qna-card-item:hover { border-color: var(--accent-cyan); transform: translateX(4px); }
+    .qna-card-item.answered { opacity: 0.5; text-decoration: line-through; }
 
-    /* Mobile Portrait Helper Pill */
+    /* Mobile Portrait Helper */
     .portrait-helper {
       display: none;
       position: absolute;
       top: 10px;
-      background: rgba(18, 24, 36, 0.85);
+      background: rgba(18, 24, 36, 0.88);
       border: 1px solid rgba(6, 182, 212, 0.4);
       color: var(--accent-cyan);
       font-size: 11px;
@@ -739,24 +765,23 @@
       z-index: 30;
       backdrop-filter: blur(8px);
       pointer-events: none;
-      animation: fadeIn 0.4s ease-out;
+      transition: opacity 0.5s;
     }
 
     /* =========================================================
-       SUPERIOR MOBILE RESPONSIVENESS (Tested on Phones & Tablets)
-       Fixes issues from KakaoTalk screenshots
+       SUPERIOR MOBILE RESPONSIVENESS & LANDSCAPE AUTO-CINEMA
        ========================================================= */
     @media (max-width: 768px) {
       header.top-nav { padding: 6px 10px; gap: 6px; }
-      .nav-title { font-size: 12.5px; max-width: 140px; }
+      .nav-title { font-size: 12px; max-width: 140px; }
       .nav-author { display: none; }
       .badge-tag { font-size: 10px; padding: 2px 6px; }
-      .btn { padding: 5px 8px; font-size: 11.5px; }
-      .btn-label-desktop { display: none; } /* Show icon only on small phone headers */
+      .btn { padding: 6px 9px; font-size: 12px; }
+      .btn-label-desktop { display: none; }
       .search-wrapper { display: none; }
       .nav-arrow { display: none; }
-      .slide-mode-container { padding: 8px 6px 65px 6px; }
-      
+      .slide-mode-container { padding: 8px 6px 70px 6px; }
+
       /* Mobile Drawer as Bottom Sheet */
       .drawer {
         width: 100% !important;
@@ -769,50 +794,115 @@
         border-top: 1px solid var(--border-color) !important;
         box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.7) !important;
       }
-      .drawer.open {
-        bottom: 0 !important;
-        right: 0 !important;
-      }
+      .drawer.open { bottom: 0 !important; right: 0 !important; }
 
-      /* Fullscreen Top HUD on Mobile (Fix for Photo 1) */
+      /* Fullscreen Top HUD on Mobile */
       .fs-floating-top {
         top: 8px !important;
         left: 10px !important;
         right: 10px !important;
         gap: 6px !important;
       }
-      .fs-title-badge {
-        font-size: 11px !important;
-        padding: 4px 10px !important;
-        max-width: 52vw !important;
+      .fs-title-badge { font-size: 11px !important; padding: 4px 10px !important; max-width: 50vw !important; }
+      .fs-exit-btn { padding: 6px 10px !important; font-size: 11.5px !important; }
+      .fs-btn-label { display: none !important; }
+
+      /* Large Touch-Friendly Bottom Controller on Mobile */
+      .bottom-controller {
+        bottom: 12px !important;
+        padding: 6px 18px !important;
+        gap: 12px !important;
       }
-      .fs-exit-btn {
-        padding: 5px 10px !important;
-        font-size: 11px !important;
+      .ctrl-btn {
+        width: 42px !important;
+        height: 42px !important;
+        font-size: 16px !important;
       }
-      .fs-btn-label {
-        display: none !important; /* Hide long '(ESC)' text to prevent oval wrapping! */
-      }
+      .slide-counter { font-size: 12.5px !important; }
 
       /* Q&A Modal on Mobile */
-      .qna-layout {
-        grid-template-columns: 1fr !important;
-      }
-      .qna-qr-img {
-        width: 180px !important;
-        height: 180px !important;
-      }
-
-      .portrait-helper {
-        display: block;
-      }
+      .qna-layout { grid-template-columns: 1fr !important; }
+      .qna-qr-img { width: 180px !important; height: 180px !important; }
+      .portrait-helper { display: block; }
     }
 
-    @media (max-height: 500px) and (orientation: landscape) {
-      header.top-nav { display: none; } /* In landscape on phone, maximize slide space */
-      .slide-mode-container { padding: 0 0 45px 0 !important; }
-      .bottom-controller { bottom: 8px !important; padding: 3px 12px !important; }
-      .ctrl-btn { width: 28px !important; height: 28px !important; font-size: 12px !important; }
+    /* AUTOMATIC 100% FULLSCREEN ON MOBILE LANDSCAPE */
+    @media (orientation: landscape) and (max-height: 550px) {
+      header.top-nav { display: none !important; }
+      nav.section-nav { display: none !important; }
+      .portrait-helper { display: none !important; }
+
+      html, body {
+        overflow: hidden !important;
+        position: fixed !important;
+        inset: 0 !important;
+        width: 100vw !important;
+        height: 100vh !important;
+        height: 100dvh !important;
+        background: #000 !important;
+      }
+
+      main.main-viewport {
+        width: 100vw !important;
+        height: 100vh !important;
+        height: 100dvh !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        background: #000 !important;
+      }
+
+      .slide-mode-container {
+        padding: 0 !important;
+        margin: 0 !important;
+        width: 100vw !important;
+        height: 100vh !important;
+        height: 100dvh !important;
+        max-width: 100vw !important;
+        max-height: 100vh !important;
+        max-height: 100dvh !important;
+        background: #000 !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+      }
+
+      .slide-card-wrapper {
+        width: 100vw !important;
+        height: 100vh !important;
+        height: 100dvh !important;
+        max-width: 100vw !important;
+        max-height: 100vh !important;
+        max-height: 100dvh !important;
+        aspect-ratio: auto !important;
+        border-radius: 0 !important;
+        border: none !important;
+        box-shadow: none !important;
+        background: #000 !important;
+      }
+
+      .slide-img {
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: contain !important;
+        background: #000 !important;
+      }
+
+      .bottom-controller {
+        bottom: 8px !important;
+        padding: 4px 14px !important;
+        background: rgba(15, 20, 30, 0.8) !important;
+        backdrop-filter: blur(10px) !important;
+      }
+      .ctrl-btn { width: 32px !important; height: 32px !important; font-size: 13px !important; }
+      .slide-counter { font-size: 11px !important; }
+
+      .fs-floating-top {
+        display: flex !important;
+        top: 8px !important;
+        left: 12px !important;
+        right: 12px !important;
+      }
+
       .drawer {
         width: min(320px, 85vw) !important;
         height: 100vh !important;
@@ -821,7 +911,6 @@
         right: -320px !important;
       }
       .drawer.open { right: 0 !important; }
-      .portrait-helper { display: none !important; }
     }
   </style>
 </head>
@@ -885,7 +974,7 @@
     </div>
   </nav>
 
-  <!-- Fullscreen Top Floating HUD (Responsive for Mobile) -->
+  <!-- Fullscreen Top Floating HUD -->
   <div class="fs-floating-top" id="fsFloatingTop">
     <div class="fs-title-badge">
       <span style="color: var(--accent-cyan);" id="fsSlideBadge">Part 1</span>
@@ -913,11 +1002,11 @@
     <div class="slide-mode-container" id="slideModeContainer">
       <div class="slide-card-wrapper" id="slideCardWrapper" ondblclick="toggleFullscreen()">
         <!-- Mobile portrait rotation helper -->
-        <div class="portrait-helper" id="portraitHelper">🔄 화면을 가로로 돌리면 더 크게 보실 수 있습니다</div>
+        <div class="portrait-helper" id="portraitHelper">🔄 가로로 돌리면 전체화면으로 감상할 수 있습니다</div>
 
         <!-- Left / Right Click Zones -->
-        <div class="click-zone prev" onclick="prevSlide()" title="이전 (화면 좌측 클릭)"></div>
-        <div class="click-zone next" onclick="nextSlide()" title="다음 (화면 우측 클릭)"></div>
+        <div class="click-zone prev" onclick="prevSlide()" title="이전 (화면 좌측 35% 클릭)"></div>
+        <div class="click-zone next" onclick="nextSlide()" title="다음 (화면 우측 65% 클릭)"></div>
 
         <button class="nav-arrow prev" onclick="prevSlide()" title="이전 슬라이드 (← / PageUp)">❮</button>
         <img src="slides/slide_01.webp" alt="Slide" class="slide-img" id="mainSlideImg">
@@ -936,7 +1025,7 @@
 
   </main>
 
-  <!-- Bottom Presentation Controller (Slide Mode only) -->
+  <!-- Bottom Presentation Controller -->
   <div class="bottom-controller" id="bottomController">
     <button class="ctrl-btn" onclick="prevSlide()" title="이전 (← / PageUp)">❮</button>
     
@@ -953,10 +1042,10 @@
     <button class="ctrl-btn" onclick="toggleFullscreen()" id="bottomFsBtn" title="전체화면 (F / F5)">⛶</button>
   </div>
 
-  <!-- Drawer Backdrop (Tapping closes drawer on mobile) -->
+  <!-- Drawer Backdrop -->
   <div class="drawer-backdrop" id="drawerBackdrop" onclick="toggleDrawer()"></div>
 
-  <!-- Slide Details / Notes Drawer (Mobile Bottom Sheet / Side Panel) -->
+  <!-- Slide Details / Notes Drawer -->
   <aside class="drawer" id="slideDrawer">
     <div class="drawer-header">
       <h3 style="font-size: 15px; font-weight: 700;" id="drawerTitle">슬라이드 상세 내용</h3>
@@ -983,7 +1072,7 @@
     </div>
   </div>
 
-  <!-- Live Q&A Presentation Dashboard Modal (Triggered via Q key or Button) -->
+  <!-- Live Q&A Presentation Dashboard Modal -->
   <div class="qna-modal" id="qnaModal" onclick="if(event.target===this) closeQnaModal()">
     <div class="qna-container">
       <div class="qna-header-row">
@@ -1630,6 +1719,7 @@
     let mqttClient = null;
     let liveQuestions = JSON.parse(localStorage.getItem("code2system_questions") || "[]");
     let currentSort = "likes";
+    let isPseudoFs = false;
 
     // Initialize
     document.addEventListener("DOMContentLoaded", () => {
@@ -1638,7 +1728,7 @@
       buildGridModal();
       setupKeyboardNav();
       setupWheelNav();
-      setupSwipeNav();
+      setupMobileTouchAndNav();
       setupFullscreenEvents();
       connectMqtt();
       renderLiveQuestions();
@@ -1694,36 +1784,69 @@
       }
     }
 
-    /* === Fullscreen Logic === */
+    /* === FULLSCREEN & PSEUDO-FULLSCREEN LOGIC === */
     function isCurrentlyFullscreen() {
-      return !!(document.fullscreenElement || document.webkitFullscreenElement || document.mozFullScreenElement || document.msFullscreenElement);
+      const nativeFs = !!(document.fullscreenElement || document.webkitFullscreenElement || document.mozFullScreenElement || document.msFullscreenElement);
+      return nativeFs || isPseudoFs;
     }
 
     function enterFullscreenMode() {
-      if (isDocMode) {
-        toggleViewMode();
-      }
+      if (isDocMode) toggleViewMode();
+
+      const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
       const elem = document.documentElement;
-      if (elem.requestFullscreen) {
-        elem.requestFullscreen().catch(() => {});
-      } else if (elem.webkitRequestFullscreen) {
-        elem.webkitRequestFullscreen();
-      } else if (elem.mozRequestFullScreen) {
-        elem.mozRequestFullScreen();
-      } else if (elem.msRequestFullscreen) {
-        elem.msRequestFullscreen();
+      const req = elem.requestFullscreen || elem.webkitRequestFullscreen || elem.mozRequestFullScreen || elem.msRequestFullscreen;
+
+      if (req) {
+        try {
+          const res = req.call(elem);
+          if (res && res.then) {
+            res.then(() => {
+              if (screen.orientation && screen.orientation.lock) {
+                screen.orientation.lock('landscape').catch(() => {});
+              }
+            }).catch(() => {
+              activatePseudoFullscreen();
+            });
+          }
+        } catch (e) {
+          activatePseudoFullscreen();
+        }
+      } else {
+        activatePseudoFullscreen();
+      }
+
+      if (isMobile) {
+        activatePseudoFullscreen();
+        if (screen.orientation && screen.orientation.lock) {
+          screen.orientation.lock('landscape').catch(() => {});
+        }
       }
     }
 
+    function activatePseudoFullscreen() {
+      isPseudoFs = true;
+      document.body.classList.add('is-fullscreen', 'pseudo-fullscreen');
+      updateFsUi(true);
+    }
+
     function exitFullscreenMode() {
+      isPseudoFs = false;
+      document.body.classList.remove('is-fullscreen', 'pseudo-fullscreen');
+      updateFsUi(false);
+
       if (document.exitFullscreen) {
         document.exitFullscreen().catch(() => {});
       } else if (document.webkitExitFullscreen) {
-        document.webkitExitFullscreen();
+        document.webkitExitFullscreen().catch(() => {});
       } else if (document.mozCancelFullScreen) {
-        document.mozCancelFullScreen();
+        document.mozCancelFullScreen().catch(() => {});
       } else if (document.msExitFullscreen) {
-        document.msExitFullscreen();
+        document.msExitFullscreen().catch(() => {});
+      }
+
+      if (screen.orientation && screen.orientation.unlock) {
+        screen.orientation.unlock().catch(() => {});
       }
     }
 
@@ -1735,26 +1858,31 @@
       }
     }
 
+    function updateFsUi(isFs) {
+      const fsBtnText = document.getElementById('fsBtnText');
+      const fsBtnIcon = document.getElementById('fsBtnIcon');
+      const bottomFsBtn = document.getElementById('bottomFsBtn');
+
+      if (isFs) {
+        if (fsBtnText) fsBtnText.innerText = '종료';
+        if (fsBtnIcon) fsBtnIcon.innerText = '✕';
+        if (bottomFsBtn) bottomFsBtn.title = '전체화면 종료 (ESC / F)';
+        resetFsInactivityTimer();
+      } else {
+        if (fsBtnText) fsBtnText.innerText = '전체화면';
+        if (fsBtnIcon) fsBtnIcon.innerText = '🖥️';
+        if (bottomFsBtn) bottomFsBtn.title = '전체화면 발표 (단축키: F / F5)';
+        clearTimeout(fsIdleTimeout);
+        document.body.classList.remove('fs-idle');
+      }
+    }
+
     function setupFullscreenEvents() {
       const handleFsState = () => {
         const isFs = isCurrentlyFullscreen();
-        document.body.classList.toggle('is-fullscreen', isFs);
-        
-        const fsBtnText = document.getElementById('fsBtnText');
-        const fsBtnIcon = document.getElementById('fsBtnIcon');
-        const bottomFsBtn = document.getElementById('bottomFsBtn');
-
-        if (isFs) {
-          if (fsBtnText) fsBtnText.innerText = '종료';
-          if (fsBtnIcon) fsBtnIcon.innerText = '✕';
-          if (bottomFsBtn) bottomFsBtn.title = '전체화면 종료 (ESC / F)';
-          resetFsInactivityTimer();
-        } else {
-          if (fsBtnText) fsBtnText.innerText = '전체화면';
-          if (fsBtnIcon) fsBtnIcon.innerText = '🖥️';
-          if (bottomFsBtn) bottomFsBtn.title = '전체화면 발표 (단축키: F / F5)';
-          clearTimeout(fsIdleTimeout);
-          document.body.classList.remove('fs-idle');
+        if (!isPseudoFs) {
+          document.body.classList.toggle('is-fullscreen', isFs);
+          updateFsUi(isFs);
         }
       };
 
@@ -1917,7 +2045,8 @@
 
     function renderLiveQuestions() {
       const feed = document.getElementById("qnaFeedList");
-      document.getElementById("modalQCount").innerText = liveQuestions.length;
+      const countElem = document.getElementById("modalQCount");
+      if (countElem) countElem.innerText = liveQuestions.length;
 
       if (!feed) return;
       if (liveQuestions.length === 0) {
@@ -2054,17 +2183,7 @@
       }
     }
 
-    /* === PRESENTATION CLICKER & KEYBOARD HANDLER ===
-       Guaranteed capture for:
-       - PageDown / PageUp (Standard presentation clickers Next/Prev)
-       - ArrowRight / ArrowLeft / ArrowDown / ArrowUp
-       - Space / Enter / Backspace
-       - F5 / Shift+F5 (Presentation Clicker Start Button)
-       - 'B' / '.' (Presentation Clicker Blackout Button)
-       - 'Q' (Open Live Q&A Dashboard)
-       - 'O' (Open Grid Overview)
-       - 'ESC' (Exit Fullscreen or Close Modals)
-    */
+    /* === PRESENTATION CLICKER & KEYBOARD HANDLER === */
     function setupKeyboardNav() {
       window.addEventListener("keydown", (e) => {
         if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
@@ -2086,8 +2205,7 @@
           return;
         }
 
-        // Next Slide Triggers:
-        // PageDown (Clicker Next), ArrowDown, ArrowRight, Space, Enter, 'N', 'L'
+        // Next Slide Triggers (PageDown / ArrowDown / ArrowRight / Space / Enter / N / L)
         const isNext = 
           key === "PageDown" || code === "PageDown" || keyCode === 34 ||
           key === "ArrowDown" || code === "ArrowDown" || keyCode === 40 ||
@@ -2096,8 +2214,7 @@
           key === "Enter" || code === "Enter" || keyCode === 13 ||
           key === "Next" || key === "n" || key === "N" || key === "l" || key === "L";
 
-        // Prev Slide Triggers:
-        // PageUp (Clicker Prev), ArrowUp, ArrowLeft, Backspace, 'P', 'H'
+        // Prev Slide Triggers (PageUp / ArrowUp / ArrowLeft / Backspace / P / H)
         const isPrev = 
           key === "PageUp" || code === "PageUp" || keyCode === 33 ||
           key === "ArrowUp" || code === "ArrowUp" || keyCode === 38 ||
@@ -2166,21 +2283,76 @@
       }, { passive: true });
     }
 
-    function setupSwipeNav() {
-      const card = document.getElementById("slideCardWrapper");
-      let startX = 0;
-      let startY = 0;
-      card.addEventListener("touchstart", (e) => {
-        startX = e.touches[0].clientX;
-        startY = e.touches[0].clientY;
+    /* === SUPERIOR MOBILE TOUCH & SWIPE ENGINE ===
+       - Swiping Left: Next Slide
+       - Swiping Right: Prev Slide
+       - Tapping Right 65% of screen: Next Slide
+       - Tapping Left 35% of screen: Prev Slide
+       - Double Tap: Toggle Fullscreen
+    */
+    function setupMobileTouchAndNav() {
+      let touchStartX = 0;
+      let touchStartY = 0;
+      let touchStartTime = 0;
+      let lastTapTime = 0;
+
+      window.addEventListener("touchstart", (e) => {
+        if (isDocMode) return;
+        const qnaModal = document.getElementById("qnaModal");
+        const modal = document.getElementById("gridModal");
+        const drawer = document.getElementById("slideDrawer");
+        if ((qnaModal && qnaModal.style.display === "block") || (modal && modal.style.display === "block") || (drawer && drawer.classList.contains("open"))) return;
+
+        // If touching a button, link, or controller, do not interfere
+        if (e.target.closest("button") || e.target.closest("a") || e.target.closest("input") || e.target.closest(".bottom-controller")) return;
+
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+        touchStartTime = Date.now();
       }, { passive: true });
-      card.addEventListener("touchend", (e) => {
-        const diffX = e.changedTouches[0].clientX - startX;
-        const diffY = e.changedTouches[0].clientY - startY;
-        // Horizontal swipe detected
-        if (Math.abs(diffX) > 40 && Math.abs(diffX) > Math.abs(diffY)) {
-          if (diffX > 0) prevSlide();
-          else nextSlide();
+
+      window.addEventListener("touchend", (e) => {
+        if (isDocMode) return;
+        const qnaModal = document.getElementById("qnaModal");
+        const modal = document.getElementById("gridModal");
+        const drawer = document.getElementById("slideDrawer");
+        if ((qnaModal && qnaModal.style.display === "block") || (modal && modal.style.display === "block") || (drawer && drawer.classList.contains("open"))) return;
+
+        if (e.target.closest("button") || e.target.closest("a") || e.target.closest("input") || e.target.closest(".bottom-controller")) return;
+
+        const diffX = e.changedTouches[0].clientX - touchStartX;
+        const diffY = e.changedTouches[0].clientY - touchStartY;
+        const duration = Date.now() - touchStartTime;
+
+        // 1. Horizontal Swipe Detection (> 35px)
+        if (Math.abs(diffX) > 35 && Math.abs(diffX) > Math.abs(diffY)) {
+          if (diffX < 0) {
+            nextSlide(); // Swiped left -> NEXT!
+          } else {
+            prevSlide(); // Swiped right -> PREV!
+          }
+          return;
+        }
+
+        // 2. Double Tap to Fullscreen (< 280ms between taps)
+        const now = Date.now();
+        if (now - lastTapTime < 280 && Math.abs(diffX) < 15 && Math.abs(diffY) < 15) {
+          toggleFullscreen();
+          lastTapTime = 0;
+          return;
+        }
+        lastTapTime = now;
+
+        // 3. Simple Screen Tap Detection (movement < 15px and quick tap)
+        if (Math.abs(diffX) < 15 && Math.abs(diffY) < 15 && duration < 320) {
+          const screenWidth = window.innerWidth;
+          const tapX = e.changedTouches[0].clientX;
+
+          if (tapX > screenWidth * 0.35) {
+            nextSlide(); // Tapped right 65% of screen -> NEXT!
+          } else {
+            prevSlide(); // Tapped left 35% of screen -> PREV!
+          }
         }
       }, { passive: true });
     }
