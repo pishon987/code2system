@@ -332,7 +332,23 @@
     document.addEventListener("DOMContentLoaded", () => {
       renderQuestions();
       connectMqtt();
+      setTimeout(syncLocalToSheet, 1500);
     });
+
+    // 이 휴대폰에 남아 있는 질문을 시트로 동기화 (서버에서 중복 제외)
+    function syncLocalToSheet() {
+      if (!SHEET_WEBAPP_URL || !questions.length) return;
+      try {
+        fetch(SHEET_WEBAPP_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ questions: questions.map(function (q) {
+            return { id: q.id, author: q.author, text: q.text, timestamp: q.timestamp, likes: q.likes || 0 };
+          }) })
+        }).catch(function () {});
+      } catch (err) {}
+    }
 
     function updateCharCount(textarea) {
       document.getElementById("charCount").innerText = textarea.value.length;

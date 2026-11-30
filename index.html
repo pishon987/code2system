@@ -1001,6 +1001,9 @@
           <button class="btn" onclick="openSheetAdmin()" style="background: rgba(16,185,129,0.15); border-color: #10b981; color: #34d399;" title="관리자 전용 (비밀번호 필요)">
             <span>🔒</span> <span>Google Sheets 열기 (관리자)</span>
           </button>
+          <button class="btn" onclick="uploadAllToSheet()" title="관리자 전용: 이 브라우저에 남아 있는 모든 질문을 시트로 올립니다 (중복 제외)">
+            <span>📤</span> <span>시트로 전체 올리기</span>
+          </button>
           <button class="btn" onclick="closeQnaModal()">닫기 (ESC)</button>
         </div>
       </div>
@@ -1641,6 +1644,7 @@
       setupFullscreenEvents();
       connectMqtt();
       renderLiveQuestions();
+      setTimeout(autoSyncToSheet, 1500);
 
       // Dismiss portrait helper after 4 seconds
       setTimeout(() => {
@@ -2009,20 +2013,54 @@
 
     /* === ADMIN-ONLY GOOGLE SHEET ACCESS === */
     const SHEET_ENC = "WUVMSUILFxZVXltKH1ZXVlZdXRdSXlUWQkFKXFBVS1FUVExKHlUXCEMBXmh9UmpfdF91e0NbaHxFBgwNZwZ0YWRwDmZXe3NYc0N8Q1d3TmFaR18WVFVRTQ==";
-    function openSheetAdmin() {
-      var pin = window.prompt("관리자 비밀번호를 입력하세요.");
-      if (pin === null) return;
-      pin = String(pin).trim();
-      if (!pin) return;
+    const SHEET_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbwkMOqtYq3ujZt3dExxLI98nk456HXLgcsUszNAnDzPzDIeowtQ8yfZUS_cwmhWjRa_Wg/exec";
+
+    function decodeSheetUrl(pin) {
       var raw = atob(SHEET_ENC), url = "";
       for (var i = 0; i < raw.length; i++) {
         url += String.fromCharCode(raw.charCodeAt(i) ^ pin.charCodeAt(i % pin.length));
       }
-      if (url.indexOf("https://docs.google.com/spreadsheets/") !== 0) {
-        alert("비밀번호가 올바르지 않습니다.");
-        return;
-      }
-      window.open(url, "_blank", "noopener");
+      return url.indexOf("https://docs.google.com/spreadsheets/") === 0 ? url : null;
+    }
+
+    function askAdminPin() {
+      var pin = window.prompt("관리자 비밀번호를 입력하세요.");
+      if (pin === null) return null;
+      pin = String(pin).trim();
+      if (!pin) return null;
+      var url = decodeSheetUrl(pin);
+      if (!url) { alert("비밀번호가 올바르지 않습니다."); return null; }
+      return url;
+    }
+
+    function openSheetAdmin() {
+      var url = askAdminPin();
+      if (url) window.open(url, "_blank", "noopener");
+    }
+
+    function postQuestionsToSheet(list) {
+      return fetch(SHEET_WEBAPP_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ questions: list.map(function (q) {
+          return { id: q.id, author: q.author, text: q.text, timestamp: q.timestamp, likes: q.likes || 0, answered: !!q.answered };
+        }) })
+      }).then(function (r) { return r.json(); });
+    }
+
+    function uploadAllToSheet() {
+      if (!askAdminPin()) return;
+      if (!liveQuestions.length) { alert("이 브라우저에 남아 있는 질문이 없습니다."); return; }
+      postQuestionsToSheet(liveQuestions).then(function (res) {
+        if (res && res.ok) alert("시트 업로드 완료: 새로 추가 " + res.added + "건 / 이미 있음 " + res.skipped + "건");
+        else alert("업로드 실패: " + (res && res.error ? res.error : "알 수 없는 오류"));
+      }).catch(function (err) { alert("업로드 실패: " + err); });
+    }
+
+    // Silent background sync on load (duplicates are skipped by the server)
+    function autoSyncToSheet() {
+      if (!liveQuestions.length) return;
+      postQuestionsToSheet(liveQuestions).catch(function () {});
     }
 
     function connectMqtt() {
@@ -2251,6 +2289,7 @@
     window.toggleDocMode = toggleDocMode;
     window.toggleBlackout = toggleBlackout;
     window.openSheetAdmin = openSheetAdmin;
+    window.uploadAllToSheet = uploadAllToSheet;
     window.toggleAnswered = toggleAnswered;
   </script>
 </body>
