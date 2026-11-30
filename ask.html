@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>실시간 질문 참여 | From Code to AI Cluster</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <!-- Paho MQTT WebSocket Client for free instant real-time sync -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/paho-mqtt/1.0.1/mqttws31.min.js"></script>
+
+  <style>
+    :root {
+      --bg-dark: #0a0d14;
+      --bg-card: #121824;
+      --bg-hover: #1a2233;
+      --border-color: #232d42;
+      --accent-blue: #3b82f6;
+      --accent-cyan: #06b6d4;
+      --accent-pink: #f43f5e;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: 16px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 540px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    header.header {
+      padding: 12px 4px;
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.2), rgba(59, 130, 246, 0.2));
+      border: 1px solid rgba(6, 182, 212, 0.5);
+      color: var(--accent-cyan);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-size: 19px;
+      font-weight: 800;
+      line-height: 1.35;
+      color: #fff;
+    }
+    .subtitle {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    input[type="text"], textarea {
+      width: 100%;
+      background: #0a0d14;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 12px 14px;
+      color: #fff;
+      font-size: 14.5px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    input[type="text"]:focus, textarea:focus {
+      border-color: var(--accent-cyan);
+    }
+    textarea {
+      resize: none;
+      height: 110px;
+      line-height: 1.5;
+    }
+
+    .char-counter {
+      font-size: 11px;
+      color: var(--text-dim);
+      text-align: right;
+      margin-top: 4px;
+    }
+
+    .btn-submit {
+      width: 100%;
+      background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+      border: none;
+      border-radius: 12px;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 16px rgba(6, 182, 212, 0.35);
+      transition: transform 0.15s, opacity 0.15s;
+    }
+    .btn-submit:active {
+      transform: scale(0.98);
+      opacity: 0.9;
+    }
+
+    /* Live Questions Feed */
+    .feed-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 8px;
+      padding: 0 4px;
+    }
+    .feed-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      background: #10b981;
+      border-radius: 50%;
+      box-shadow: 0 0 8px #10b981;
+      animation: pulse 1.8s infinite;
+    }
+    @keyframes pulse {
+      0% { opacity: 0.5; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.2); }
+      100% { opacity: 0.5; transform: scale(0.9); }
+    }
+
+    .q-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .q-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      animation: slideIn 0.3s ease-out;
+    }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .q-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+    }
+    .q-author {
+      font-weight: 700;
+      color: var(--accent-cyan);
+    }
+    .q-time {
+      color: var(--text-dim);
+      font-size: 11px;
+    }
+    .q-text {
+      font-size: 14px;
+      color: #fff;
+      line-height: 1.5;
+      word-break: break-word;
+    }
+    .q-footer {
+      display: flex;
+      justify-content: flex-end;
+    }
+    .like-btn {
+      background: rgba(244, 63, 94, 0.1);
+      border: 1px solid rgba(244, 63, 94, 0.3);
+      color: var(--accent-pink);
+      padding: 5px 12px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      transition: transform 0.1s;
+    }
+    .like-btn:active {
+      transform: scale(0.92);
+    }
+
+    .toast {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-100px);
+      background: rgba(16, 185, 129, 0.95);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 9999px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+      z-index: 100;
+      transition: transform 0.3s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+      pointer-events: none;
+    }
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toast" id="toast">✅ 질문이 성공적으로 등록되었습니다!</div>
+
+  <div class="container">
+    <header class="header">
+      <span class="badge">Live Q&A</span>
+      <h1>From Code to AI Cluster</h1>
+      <p class="subtitle">삼성전자 정우성 DE 강연 실시간 질의응답</p>
+    </header>
+
+    <!-- Submission Card -->
+    <div class="card">
+      <form id="qnaForm" onsubmit="handleQuestionSubmit(event)">
+        <div class="form-group">
+          <label for="author">작성자 / 닉네임</label>
+          <input type="text" id="author" placeholder="이름 또는 닉네임 (비워두면 익명)" maxlength="20">
+        </div>
+
+        <div class="form-group">
+          <label for="question">질문 내용</label>
+          <textarea id="question" placeholder="강연 내용 중 궁금하신 점을 편하게 남겨주세요..." maxlength="300" required oninput="updateCharCount(this)"></textarea>
+          <div class="char-counter"><span id="charCount">0</span> / 300자</div>
+        </div>
+
+        <button type="submit" class="btn-submit" id="submitBtn">
+          <span>🚀 질문 등록하기</span>
+        </button>
+      </form>
+    </div>
+
+    <!-- Live Questions Feed -->
+    <div class="feed-header">
+      <div class="feed-title">
+        <span class="live-dot"></span>
+        <span>등록된 질문 (<span id="totalQuestionsCount">0</span>)</span>
+      </div>
+      <span style="font-size: 11px; color: var(--text-dim);">실시간 동기화 중</span>
+    </div>
+
+    <div class="q-list" id="qList">
+      <!-- Populated via JS -->
+    </div>
+  </div>
+
+  <script>
+    const MQTT_TOPIC = "pishon987/code2system/qna_v1";
+    let mqttClient = null;
+    let questions = JSON.parse(localStorage.getItem("code2system_questions") || "[]");
+
+    document.addEventListener("DOMContentLoaded", () => {
+      renderQuestions();
+      connectMqtt();
+    });
+
+    function updateCharCount(textarea) {
+      document.getElementById("charCount").innerText = textarea.value.length;
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.innerText = msg;
+      toast.classList.add("show");
+      setTimeout(() => { toast.classList.remove("show"); }, 2800);
+    }
+
+    function renderQuestions() {
+      const list = document.getElementById("qList");
+      document.getElementById("totalQuestionsCount").innerText = questions.length;
+
+      if (questions.length === 0) {
+        list.innerHTML = `
+          <div style="text-align: center; padding: 30px; color: var(--text-dim); font-size: 13px;">
+            아직 등록된 질문이 없습니다.<br>첫 번째 질문의 주인공이 되어보세요!
+          </div>
+        `;
+        return;
+      }
+
+      // Sort by likes descending, then timestamp descending
+      const sorted = [...questions].sort((a, b) => (b.likes || 0) - (a.likes || 0) || b.timestamp - a.timestamp);
+
+      list.innerHTML = sorted.map(q => `
+        <div class="q-card" id="q_${q.id}">
+          <div class="q-header">
+            <span class="q-author">${escapeHtml(q.author)}</span>
+            <span class="q-time">${formatTimeAgo(q.timestamp)}</span>
+          </div>
+          <div class="q-text">${escapeHtml(q.text)}</div>
+          <div class="q-footer">
+            <button class="like-btn" onclick="toggleLike('${q.id}')">
+              <span>❤️</span> <span>${q.likes || 0}</span>
+            </button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function handleQuestionSubmit(e) {
+      e.preventDefault();
+      const authorInput = document.getElementById("author");
+      const questionInput = document.getElementById("question");
+
+      const text = questionInput.value.trim();
+      if (!text) return;
+
+      const author = authorInput.value.trim() || "익명의 청중";
+      const newQ = {
+        id: "q_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
+        author: author,
+        text: text,
+        timestamp: Date.now(),
+        likes: 0
+      };
+
+      questions.unshift(newQ);
+      localStorage.setItem("code2system_questions", JSON.stringify(questions));
+      renderQuestions();
+
+      // Broadcast over MQTT
+      publishMessage({ action: "NEW_QUESTION", data: newQ });
+
+      // Reset form
+      questionInput.value = "";
+      updateCharCount(questionInput);
+      showToast("✅ 질문이 성공적으로 등록되었습니다!");
+    }
+
+    function toggleLike(id) {
+      const q = questions.find(item => item.id === id);
+      if (!q) return;
+
+      q.likes = (q.likes || 0) + 1;
+      localStorage.setItem("code2system_questions", JSON.stringify(questions));
+      renderQuestions();
+
+      // Broadcast like
+      publishMessage({ action: "UPDATE_LIKES", id: id, likes: q.likes });
+    }
+
+    /* === MQTT Real-time Connection === */
+    function connectMqtt() {
+      const clientId = "qna_mobile_" + Math.random().toString(16).substr(2, 8);
+      // Connect to HiveMQ Public WebSocket Broker (SSL port 8884)
+      mqttClient = new Paho.MQTT.Client("broker.hivemq.com", 8884, clientId);
+
+      mqttClient.onConnectionLost = (responseObject) => {
+        setTimeout(connectMqtt, 3000);
+      };
+
+      mqttClient.onMessageArrived = (message) => {
+        try {
+          const payload = JSON.parse(message.payloadString);
+          if (payload.action === "NEW_QUESTION") {
+            if (!questions.some(q => q.id === payload.data.id)) {
+              questions.unshift(payload.data);
+              localStorage.setItem("code2system_questions", JSON.stringify(questions));
+              renderQuestions();
+            }
+          } else if (payload.action === "UPDATE_LIKES") {
+            const target = questions.find(q => q.id === payload.id);
+            if (target) {
+              target.likes = Math.max(target.likes || 0, payload.likes);
+              localStorage.setItem("code2system_questions", JSON.stringify(questions));
+              renderQuestions();
+            }
+          }
+        } catch (err) {}
+      };
+
+      mqttClient.connect({
+        useSSL: true,
+        timeout: 10,
+        keepAliveInterval: 30,
+        onSuccess: () => {
+          mqttClient.subscribe(MQTT_TOPIC);
+        },
+        onFailure: () => {
+          setTimeout(connectMqtt, 5000);
+        }
+      });
+    }
+
+    function publishMessage(payload) {
+      if (mqttClient && mqttClient.isConnected()) {
+        const msg = new Paho.MQTT.Message(JSON.stringify(payload));
+        msg.destinationName = MQTT_TOPIC;
+        msg.qos = 1;
+        mqttClient.send(msg);
+      }
+    }
+
+    function formatTimeAgo(ts) {
+      const diff = Math.floor((Date.now() - ts) / 1000);
+      if (diff < 60) return "방금 전";
+      if (diff < 3600) return `${Math.floor(diff / 60)}분 전`;
+      return `${Math.floor(diff / 3600)}시간 전`;
+    }
+
+    function escapeHtml(str) {
+      return (str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+  </script>
+</body>
+</html>
