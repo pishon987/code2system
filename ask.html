@@ -311,6 +311,21 @@
 
   <script>
     const MQTT_TOPIC = "pishon987/code2system/qna_v1";
+    // Google Apps Script 웹 앱 URL (구글 시트 자동 저장). 비어 있으면 시트 저장을 건너뜁니다.
+    const SHEET_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbwkMOqtYq3ujZt3dExxLI98nk456HXLgcsUszNAnDzPzDIeowtQ8yfZUS_cwmhWjRa_Wg/exec";
+
+    function saveToSheet(q) {
+      if (!SHEET_WEBAPP_URL) return;
+      try {
+        // text/plain + no-cors: CORS preflight 없이 Apps Script로 전송
+        fetch(SHEET_WEBAPP_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ id: q.id, author: q.author, text: q.text, timestamp: q.timestamp })
+        }).catch(function () {});
+      } catch (err) {}
+    }
     let mqttClient = null;
     let questions = JSON.parse(localStorage.getItem("code2system_questions") || "[]");
 
@@ -385,6 +400,9 @@
 
       // Broadcast over MQTT
       publishMessage({ action: "NEW_QUESTION", data: newQ });
+
+      // Save to Google Sheet
+      saveToSheet(newQ);
 
       // Reset form
       questionInput.value = "";
